@@ -3,6 +3,10 @@ vim.keymap.set("n", "<leader>cd", vim.cmd.Ex)
 vim.keymap.set("n", "<leader>=", vim.cmd.vsplit)
 vim.keymap.set("n", "<leader>-", vim.cmd.split)
 
+-- Scroll the screen and move the cursor one line
+vim.keymap.set("n", "<C-j>", "<C-e>j")
+vim.keymap.set("n", "<C-k>", "<C-y>k")
+
 -- Move between splits with CTRL + h/j/k/l
 vim.keymap.set("n", "<leader>h", "<C-w>h")
 vim.keymap.set("n", "<leader>j", "<C-w>j")
@@ -19,8 +23,10 @@ vim.keymap.set({"n", "v"}, "<leader>y", [["+y]], { desc = "Yank to system clipbo
 vim.opt.splitright = true
 vim.opt.splitbelow = true
 
+vim.opt.expandtab = true
 vim.opt.ts=4
 vim.opt.sw=4
+vim.opt.softtabstop = 4
 vim.opt.smartindent = true
 
 -- Use git grep instead of normal grep

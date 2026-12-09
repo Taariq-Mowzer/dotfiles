@@ -16,4 +16,6 @@ vim.pack.add({
  	'https://github.com/mfussenegger/nvim-dap',
  	'https://github.com/kshenoy/vim-signature',
 	'https://github.com/tpope/vim-fugitive',
+	'https://github.com/esmuellert/codediff.nvim',
+	'https://github.com/akinsho/toggleterm.nvim',
 })
