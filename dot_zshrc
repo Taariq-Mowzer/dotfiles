@@ -24,7 +24,10 @@ export CLICOLOR=1
 alias ls="lsd --icon never --group-dirs first"
 alias lg="lazygit"
 
-alias toucht="touch -t 199901011200"
+# edit command in text editor
+autoload -U edit-command-line
+zle -N edit-command-line
+bindkey '\C-x\C-e' edit-command-line
 
 tss() {
   local name="$1"
@@ -73,14 +76,13 @@ autoload -Uz compinit
 compinit -C
 export PATH="$HOME/.local/bin:$PATH"
 export AWS_PROFILE="Taariq-aws"
-
 eval "$(uv generate-shell-completion zsh)"
 eval "$(starship init zsh)"
 export TERM=xterm-256color
 
 SSH_AUTH_SOCK="$(ssh -G github.com 2>/dev/null | sed -n 's/^identityagent //p' |  head -n1)"
 export SSH_AUTH_SOCK
-
+eval "$(mise activate zsh)"
 
 wd() {
   . /Users/taariq/bin/wd/wd.sh
